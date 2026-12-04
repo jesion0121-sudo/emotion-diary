@@ -2,11 +2,11 @@ import React, { useState, useContext } from 'react'
 import Header from './../components/Header'
 import Button from './../components/Button'
 import DiaryList from '../components/DiaryList'
-import { DiartyStateContext } from '../App'
+import { DiaryStateContext } from '../App'
 
 const Home = () => {
   const [pivotDate,setPivotDate]=useState(new Date())
-  const data = useContext(DiartyStateContext)
+  const data = useContext(DiaryStateContext)
 
   const onIncreamentMonth=()=>{
     setPivotDate(

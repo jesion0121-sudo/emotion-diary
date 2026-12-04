@@ -10,7 +10,7 @@ import Header from './components/Header'
 import Button from './components/Button'
 import { createContext, useEffect, useReducer, useRef, useState } from 'react'
 
-export const DiartyStateContext=createContext()
+export const DiaryStateContext=createContext()
 export const DiaryDispatchContext=createContext()
 
 const mockData = [
@@ -66,23 +66,23 @@ function App() {
   },[])
 
 
-  const onCreate = (createDate, emotionId, content) => {
+  const onCreate = (createdDate, emotionId, content) => {
     dispatch({
       type: 'CREATE',
       data: {
         id: idRef.current++,
-        createDate,
+        createdDate,
         emotionId,
         content
       }
     })
   }
 
-  const onUpdate=(id, createDate, emotionId, content)=>{
+  const onUpdate=(id, createdDate, emotionId, content)=>{
     dispatch({
       type:"UPDATE",
       data:{
-        id, createDate, emotionId, content
+        id, createdDate, emotionId, content
       }
     })
   }
@@ -101,7 +101,7 @@ function App() {
 
   return (
 
-    <DiartyStateContext.Provider value={data}>
+    <DiaryStateContext.Provider value={data}>
       <DiaryDispatchContext.Provider value={{onCreate,onUpdate,onDelete}}>
         <Routes>
         <Route path='/' element={<Home />} />
@@ -111,7 +111,7 @@ function App() {
         <Route path='*' element={<NotFound />} />
       </Routes>
       </DiaryDispatchContext.Provider>
-    </DiartyStateContext.Provider>
+    </DiaryStateContext.Provider>
   )
 }
 
