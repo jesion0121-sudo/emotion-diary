@@ -6,64 +6,72 @@ import Edit from './pages/Edit'
 import Home from './pages/Home'
 import New from './pages/New'
 import NotFound from './pages/NotFound'
-import Header from './components/Header'
-import Button from './components/Button'
 import { createContext, useEffect, useReducer, useRef, useState } from 'react'
 
-export const DiaryStateContext=createContext()
-export const DiaryDispatchContext=createContext()
+export const DiaryStateContext = createContext()
+export const DiaryDispatchContext = createContext()
 
-const mockData = [
-  {
-    id: 1,
-    createdDate: new Date("2026-12-03").getTime(),
-    emotionId: 1,
-    content: '1번 일기 내용'
-  },
-  {
-    id: 2,
-    createdDate: new Date("2026-12-01").getTime(),
-    emotionId: 2,
-    content: '2번 일기 내용'
-  },
-  {
-    id: 3,
-    createdDate: new Date("2026-11-07").getTime(),
-    emotionId: 3,
-    content: '3번 일기 내용'
-  },
 
-]
 const reducer = (state, action) => {
+  let nextState;
   switch (action.type) {
     case "INIT":
       return action.data
     case "CREATE":
-      return [action.data, ...state]
-      case "UPDATE":
-        return state.map((item)=>
-        String(item.id)==String(action.data.id)?
-        action.data : item
-        )
-        case "DELETE":
-          return state.filter(
-            (item)=>String(item.id) !==String(action.id)
-          )
+      nextState = [action.data, ...state]
+      break;
+    case "UPDATE":
+      nextState = state.map((item) =>
+        String(item.id) == String(action.data.id) ?
+          action.data : item
+      )
+      break;
+    case "DELETE":
+      nextState = state.filter(
+        (item) => String(item.id) !== String(action.id)
+      )
+      break;
+
     default: return state
   }
+  localStorage.setItem("diary", JSON.stringify(nextState))
+  return nextState
 }
 
 function App() {
-  const [data, dispatch] = useReducer(reducer, mockData)
-  const idRef = useRef(3)
-  const [isDataLoaded, setIsDataLoaded]=useState(false)
-  useEffect(()=>{
+  const [data, dispatch] = useReducer(reducer, [])
+  const idRef = useRef(0)
+  const [isDataLoaded, setIsDataLoaded] = useState(false)
+  useEffect(() => {
+    const storedData = localStorage.getItem('diary')
+
+    if (!storedData) {
+      localStorage.setItem('diary', JSON.stringify([]))
+      setIsDataLoaded(true)
+      return
+    }
+    const parsedData = JSON.parse(storedData)
+    if (!Array.isArray(parsedData)) {
+      localStorage.setItem('diary', JSON.stringify([]))
+      setIsDataLoaded(true)
+      return
+    }
+    let maxId = 0
+    parsedData.forEach((item) => {
+      if (Number(item.id) > maxId) {
+        maxId = Number(item.id)
+      }
+    })
+    idRef.current = maxId + 1;
+
+
+
     dispatch({
-      type:"INIT",
-      data:mockData
+      type: "INIT",
+      data: parsedData
     })
     setIsDataLoaded(true)
-  },[])
+  }, [])
 
 
   const onCreate = (createdDate, emotionId, content) => {
@@ -77,41 +85,42 @@ function App() {
       }
     })
   }
-
-  const onUpdate=(id, createdDate, emotionId, content)=>{
+  const onUpdate = (id, createdDate, emotionId, content) => {
     dispatch({
-      type:"UPDATE",
-      data:{
-        id, createdDate, emotionId, content
+      type: "UPDATE",
+      data: {
+        id,
+        createdDate,
+        emotionId,
+        content
       }
     })
   }
-
-  const onDelete=(id)=>{
+  const onDelete = (id) => {
     dispatch({
-      type:"DELETE",
+      type: "DELETE",
       id
     })
   }
-  
-  if(!isDataLoaded){
+
+  if (!isDataLoaded) {
     return <div>데이터를 불러오는 중입니다.</div>
   }
-
-
   return (
 
     <DiaryStateContext.Provider value={data}>
-      <DiaryDispatchContext.Provider value={{onCreate,onUpdate,onDelete}}>
+      <DiaryDispatchContext.Provider value={{ onCreate, onUpdate, onDelete }}>
+
         <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/new' element={<New />} />
-        <Route path='/edit/:id' element={<Edit />} />
-        <Route path='/diary/:id' element={<Diary />} />
-        <Route path='*' element={<NotFound />} />
-      </Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/new' element={<New />} />
+          <Route path='/edit/:id' element={<Edit />} />
+          <Route path='/diary/:id' element={<Diary />} />
+          <Route path='*' element={<NotFound />} />
+        </Routes>
       </DiaryDispatchContext.Provider>
     </DiaryStateContext.Provider>
+
   )
 }
 
