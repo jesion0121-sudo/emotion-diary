@@ -4,12 +4,15 @@ import Header from '../components/Header'
 import Button from '../components/Button'
 import Viewer from '../components/Viewer'
 import UseDiary from '../hooks/UseDiary'
+import useTitle from '../hooks/useTitle'
 import {getStringDate} from '../util/getStringDate'
 
 const Diary = () => {
     const {id} = useParams()
     const nav =useNavigate()
     const curDiaryItem = UseDiary(id)
+
+    useTitle(`${id}번의 감정일기 보기`)
 
     if(!curDiaryItem){
       return <div>불러오는 중....</div>

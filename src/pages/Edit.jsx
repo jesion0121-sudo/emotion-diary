@@ -6,6 +6,7 @@ import Editor from '../components/Editor'
 import { DiaryStateContext, DiaryDispatchContext } from '../App'
 import { useState } from 'react'
 import UseDiary from '../hooks/UseDiary'
+import useTitle from '../hooks/useTitle'
 
 const Edit = () => {
     const { id } = useParams()
@@ -13,6 +14,7 @@ const Edit = () => {
     const nav = useNavigate()
 
     const curDiaryItem = UseDiary(id)
+    useTitle(`${id}번의 일기 수정하기`)
 
 
     const onClickDelete = () => {
