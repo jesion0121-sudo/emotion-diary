@@ -13,7 +13,7 @@ const Viewer = ({ emotionId, content }) => {
     return (
         <div className='Viewer'>
             <section className="viewer-img-section">
-                <h4>오늘의 감정</h4>
+                <h4>오늘의 배변상태</h4>
                 <div className={`emotion-img-wrapper img-${emotionId}`}>
 
                     <img src={getEmotionImage(emotionId)} alt={emotionItem.emotionName} />
@@ -23,7 +23,7 @@ const Viewer = ({ emotionId, content }) => {
                 </div>
             </section>
             <section className="content-section">
-                <h4>오늘의 일기</h4>
+                <h4>오늘의 건강기록</h4>
                 <div className="content-wrapper">
                     {content}
                 </div>

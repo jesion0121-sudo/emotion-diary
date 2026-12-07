@@ -1,51 +1,73 @@
 .Viewer>section {
     text-align: center;
-    margin-bottom: 50px;
-
+    margin-bottom: 44px;
 }
 
 .Viewer>section h4 {
-    font-size: 22px;
-    padding: 10px 0
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 10px 0;
 }
 
 .emotion-img-wrapper {
-    width: 250px;
-    height: 250px;
-    margin: auto;
-    align-content: center;
-    color: #fff;
-    border-radius: 10px;
-    font-size: 25px;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.emotion-img-wrapper img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
 }
 
 .emotion-img-wrapper.img-1 {
-    background-color: rgb(100, 201, 100);
+    background-color: var(--status-1-bg);
+    border: 2px solid var(--status-1-border);
+    color: var(--status-1-text);
 }
 
 .emotion-img-wrapper.img-2 {
-    background-color: rgb(157, 215, 114);
+    background-color: var(--status-2-bg);
+    border: 2px solid var(--status-2-border);
+    color: var(--status-2-text);
 }
 
 .emotion-img-wrapper.img-3 {
-    background-color: rgb(253, 206, 23);
+    background-color: var(--status-3-bg);
+    border: 2px solid var(--status-3-border);
+    color: var(--status-3-text);
 }
 
 .emotion-img-wrapper.img-4 {
-    background-color: rgb(253, 132, 70);
+    background-color: var(--status-4-bg);
+    border: 2px solid var(--status-4-border);
+    color: var(--status-4-text);
 }
 
 .emotion-img-wrapper.img-5 {
-    background-color: rgb(253, 86, 95);
+    background-color: var(--status-5-bg);
+    border: 2px solid var(--status-5-border);
+    color: var(--status-5-text);
 }
-
 
 .content-wrapper {
     background-color: var(--soft-bg);
-    padding: 20px;
-    font-size: 20px;
-    min-height: 100px;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-top: 6px solid var(--accent);
+    padding: 22px;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 120px;
     text-align: left;
-    border-radius: 10px;
-
+    border-radius: 12px;
+    word-break: keep-all;
 }

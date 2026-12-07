@@ -14,18 +14,18 @@ const Edit = () => {
     const nav = useNavigate()
 
     const curDiaryItem = UseDiary(id)
-    useTitle(`${id}번의 일기 수정하기`)
+    useTitle(`${id}번의 기록 수정하기`)
 
 
     const onClickDelete = () => {
-        if (window.confirm('일기를 정말 삭제할까요? ')) {
+        if (window.confirm('기록을 정말 삭제할까요? ')) {
             onDelete(id)
             nav('/', { replace: true })
         }
     }
 
     const onSubmit = (input) => {
-        if (window.confirm('일기를 정말 수정할까요? ')) {
+        if (window.confirm('기록을 정말 수정할까요? ')) {
             onUpdate(
                 id,
                 input.createdDate.getTime(),

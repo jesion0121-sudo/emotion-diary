@@ -1,36 +1,55 @@
 .EmotionItem {
-    padding: 20px;
+    flex: 1;
+    padding: 16px 8px;
     text-align: center;
-    background-color: #eee;
-    border-radius: 5px;
+    background-color: var(--sub-bg);
+    color: var(--text-sub);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.EmotionItem:hover {
+    border-color: var(--border);
 }
 
 .EmotionItem img {
-    width: 80%;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
 }
 
 .EmotionItem.item_on_1 {
-    color: white;
-    background-color: rgb(100, 201, 100);
+    background-color: var(--status-1-bg);
+    border-color: var(--status-1-border);
+    color: var(--status-1-text);
 }
 
 .EmotionItem.item_on_2 {
-    color: white;
-    background-color: rgb(157, 215, 114);
+    background-color: var(--status-2-bg);
+    border-color: var(--status-2-border);
+    color: var(--status-2-text);
 }
 
 .EmotionItem.item_on_3 {
-    color: white;
-    background-color: rgb(253, 206, 23);
+    background-color: var(--status-3-bg);
+    border-color: var(--status-3-border);
+    color: var(--status-3-text);
 }
 
 .EmotionItem.item_on_4 {
-    color: white;
-    background-color: rgb(253, 132, 70);
+    background-color: var(--status-4-bg);
+    border-color: var(--status-4-border);
+    color: var(--status-4-text);
 }
 
 .EmotionItem.item_on_5 {
-    color: white;
-    background-color: rgb(253, 86, 95);
+    background-color: var(--status-5-bg);
+    border-color: var(--status-5-border);
+    color: var(--status-5-text);
 }

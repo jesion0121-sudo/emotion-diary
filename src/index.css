@@ -1,29 +1,96 @@
-/* ✅ 1. 색을 변수로 모아두기 (라이트 모드 = 기본값) */
-:root {
-    --page-bg: #f5f5f5;
-    /* 화면 바깥 배경 */
-    --bg: #ffffff;
-    /* 가운데 앱 배경 */
-    --text: #222222;
-    /* 글자 */
-    --sub-bg: #ececec;
-    /* 버튼·입력창·select 배경 */
-    --soft-bg: #fafafa;
-    /* 일기 본문 상자 */
-    --border: #eeeeee;
-    /* 구분선 */
-    --shadow: rgba(100, 100, 100, 0.2);
+* {
+    box-sizing: border-box;
 }
 
-/* ✅ 2. html에 dark 클래스가 붙으면 같은 변수 이름에 어두운 값을 덮어쓰기 */
+/* 1. 라이트 모드 (기본값) */
+:root {
+    --page-bg: #f9fbfc;
+    --bg: #ffffff;
+    --text: #243b3b;
+    --text-sub: #5c7575;
+    --sub-bg: #f9fbfc;
+    --soft-bg: #f9fbfc;
+    --card-bg: #ffffff;
+    --card-hover: #f9fbfc;
+    --border: #a0dbdb;
+    --border-soft: #e2f2f2;
+    --primary: #56a7a7;
+    --primary-hover: #468f8f;
+    --primary-text: #ffffff;
+    --accent: #fcea90;
+    --accent-hover: #f7de65;
+    --accent-text: #243b3b;
+    --danger: #f05a5b;
+    --danger-hover: #d94849;
+    --shadow: rgba(86, 167, 167, 0.16);
+
+    /* 배변 상태 5단계 (라이트) */
+    --status-1-bg: #dff5ee;
+    --status-1-border: #56a7a7;
+    --status-1-text: #1f6356;
+
+    --status-2-bg: #eef8c8;
+    --status-2-border: #9ec947;
+    --status-2-text: #4f6f12;
+
+    --status-3-bg: #dcf2ff;
+    --status-3-border: #58b4ef;
+    --status-3-text: #1b5e8a;
+
+    --status-4-bg: #ffebd6;
+    --status-4-border: #ff9442;
+    --status-4-text: #a84d00;
+
+    --status-5-bg: #ffe2e3;
+    --status-5-border: #f05a5b;
+    --status-5-text: #b52427;
+}
+
+/* 2. 다크 모드 (html.dark 클래스 토글 시 자동 치환) */
 :root.dark {
-    --page-bg: #111111;
-    --bg: #1e1e1e;
-    --text: #eeeeee;
-    --sub-bg: #333333;
-    --soft-bg: #2a2a2a;
-    --border: #3a3a3a;
-    --shadow: rgba(0, 0, 0, 0.6);
+    --page-bg: #111b1b;
+    --bg: #182626;
+    --text: #f9fbfc;
+    --text-sub: #a0dbdb;
+    --sub-bg: #223535;
+    --soft-bg: #1f3030;
+    --card-bg: #1f3030;
+    --card-hover: #263c3c;
+    --border: #56a7a7;
+    --border-soft: #2e4848;
+    --primary: #56a7a7;
+    --primary-hover: #69bdbd;
+    --primary-text: #ffffff;
+    --accent: #fcea90;
+    --accent-hover: #ffef9f;
+    --accent-text: #182626;
+    --danger: #e55354;
+    --danger-hover: #f26b6c;
+    --shadow: rgba(0, 0, 0, 0.55);
     color-scheme: dark;
-    /* ✅ 날짜 입력창 달력 아이콘·스크롤바도 어둡게 */
+
+    /* 배변 상태 5단계 (다크 - 눈부심 줄이고 아이콘 돋보이게) */
+    --status-1-bg: #1c3d35;
+    --status-1-border: #56a7a7;
+    --status-1-text: #b5f0db;
+
+    --status-2-bg: #2e3b1f;
+    --status-2-border: #a6d854;
+    --status-2-text: #dcf2a2;
+
+    --status-3-bg: #1a3447;
+    --status-3-border: #58b4ef;
+    --status-3-text: #b7e2ff;
+
+    --status-4-bg: #422c1b;
+    --status-4-border: #ff9442;
+    --status-4-text: #ffd2a8;
+
+    --status-5-bg: #452124;
+    --status-5-border: #f05a5b;
+    --status-5-text: #ffb8bc;
+}
+
+body * {
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
 }

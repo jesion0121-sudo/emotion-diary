@@ -42,7 +42,7 @@ const reducer = (state, action) => {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    localStorage.getItem('theme') || 'light'
+    return localStorage.getItem('theme') || 'light'
   })
   const [data, dispatch] = useReducer(reducer, [])
   const idRef = useRef(0)

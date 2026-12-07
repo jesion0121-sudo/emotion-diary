@@ -12,7 +12,7 @@ const Diary = () => {
     const nav =useNavigate()
     const curDiaryItem = UseDiary(id)
 
-    useTitle(`${id}번의 감정일기 보기`)
+    useTitle(`${id}번의 건강기록 보기`)
 
     if(!curDiaryItem){
       return <div>불러오는 중....</div>

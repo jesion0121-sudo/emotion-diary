@@ -1,15 +1,21 @@
 .Header {
     display: flex;
     align-items: center;
-    padding: 20px 0;
     justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 2px solid var(--border);
+    background-color: var(--bg);
 }
+
 .header_center {
-    font-size: 25px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
     text-transform: capitalize;
-    /* width: 50%; */
 }
+
 .header_left,
 .header_right {
-    /* width: 25%; */
+    display: flex;
+    align-items: center;
 }

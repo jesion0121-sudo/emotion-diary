@@ -42,9 +42,9 @@ const DiaryList = ({ data }) => {
           <option value="latest">최신순</option>
           <option value="oldest">오래된순</option>
         </select>
-        <Button text="새 일기 쓰기" type="POSITIVE" onClick={() => nav('/new')} />
+        <Button text="새 기록 쓰기" type="POSITIVE" onClick={() => nav('/new')} />
       </div>
-      <input type="text" className='search' placeholder='일기내용 검색' value={search} onChange={onChangeSearch} />
+      <input type="text" className='search' placeholder='기록내용 검색' value={search} onChange={onChangeSearch} />
       <div className="list-wrapper">
         {sortData.map((item) => (
 
