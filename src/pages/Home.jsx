@@ -9,7 +9,7 @@ const Home = () => {
   const [pivotDate,setPivotDate]=useState(new Date())
   const data = useContext(DiaryStateContext)
 
-  useTitle ('펫배변건강일지')
+  useTitle ('펫건강일지')
 
   const onIncreamentMonth=()=>{
     setPivotDate(
